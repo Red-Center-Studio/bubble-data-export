@@ -10,6 +10,16 @@ It does three things:
 
 It only reads from your app. It sends nothing anywhere except to the Bubble app you name and, when you ask for it with `--apply`, to Cloudflare's API. There is no telemetry.
 
+## Status
+
+Version 0.1.0 has so far been tested only against simulated (mocked) Bubble Data API and Cloudflare D1 responses, not against a live app. Until it has been run on real apps:
+
+- start with `--limit` on a small sample, and with `--test` to read your app's test database rather than the live one;
+- load into a new or test D1 database first, and check the row counts before you rely on the result;
+- treat these areas as unverified: paging through very large data types, Bubble's rate limits, option sets, and D1's size and statement limits.
+
+Please report anything that goes wrong (see SECURITY.md for security issues).
+
 ## Requirements
 
 - Node 22.18 or newer (it runs the TypeScript source directly).
@@ -19,9 +29,9 @@ It only reads from your app. It sends nothing anywhere except to the Bubble app 
 ## Quick start
 
 ```sh
-git clone <this repository>
+git clone https://github.com/Red-Center-Studio/bubble-data-export.git
 cd bubble-data-export
-npm install
+npm ci
 
 # 1. Try it on your own app: a small sample of every exposed type
 node src/cli.ts export --app https://yourapp.bubbleapps.io --limit 20
@@ -120,7 +130,7 @@ Field types are worked out from the records, so a field that is empty in every r
 ## Development
 
 ```sh
-npm install
+npm ci
 npm run check      # tsc --noEmit and vitest
 ```
 
@@ -128,6 +138,6 @@ Tests use only made-up data ("Sample Bookings") and a mocked `fetch`. Nothing in
 
 ## License
 
-MIT. Bubble is a registered trademark of Bubble Group, Inc. This project is independent and not affiliated with or endorsed by Bubble.
+MIT. Bubble® is a registered trademark of Bubble Group, Inc. This project is independent and not affiliated with or endorsed by Bubble.
 
 Want the whole app moved, pages and workflows included? Red Center Studio has a free migration kit: https://redcenterstudio.com/app-mover/free-kit/
