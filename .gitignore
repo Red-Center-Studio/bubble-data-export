@@ -1,0 +1,7 @@
+node_modules/
+out/
+*.ndjson
+*.sql
+.env*
+.dev.vars
+.DS_Store

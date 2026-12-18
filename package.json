@@ -1,0 +1,26 @@
+{
+  "name": "bubble-data-export",
+  "version": "0.1.0",
+  "description": "Export a Bubble app's data through the official Data API to NDJSON, and turn it into SQLite or Cloudflare D1 SQL.",
+  "license": "MIT",
+  "author": "Red Center Studio <hello@redcenterstudio.com>",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "bubble-data-export": "src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
